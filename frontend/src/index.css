@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-primary: 217 91% 50%;
+    --color-primary-hover: 217 91% 42%;
+    --color-primary-foreground: 0 0% 100%;
+
+    --color-secondary: 214 32% 94%;
+    --color-secondary-foreground: 222 47% 18%;
+
+    --color-accent: 213 94% 94%;
+    --color-accent-foreground: 217 91% 38%;
+
+    --color-background: 210 40% 98%;
+    --color-foreground: 222 47% 11%;
+
+    --color-card: 0 0% 100%;
+    --color-card-foreground: 222 47% 11%;
+
+    --color-muted: 214 32% 95%;
+    --color-muted-foreground: 215 16% 42%;
+
+    --color-border: 214 32% 88%;
+    --color-input: 214 32% 85%;
+    --color-ring: 217 91% 50%;
+
+    --color-success: 142 71% 38%;
+    --color-success-foreground: 0 0% 100%;
+    --color-warning: 38 92% 46%;
+    --color-warning-foreground: 0 0% 100%;
+    --color-error: 0 72% 51%;
+    --color-error-foreground: 0 0% 100%;
+    --color-info: 201 90% 42%;
+    --color-info-foreground: 0 0% 100%;
+    --color-destructive: 0 72% 51%;
+    --color-destructive-foreground: 0 0% 100%;
+  }
+
+  .dark {
+    --color-primary: 217 91% 60%;
+    --color-primary-hover: 217 91% 54%;
+    --color-primary-foreground: 222 47% 11%;
+
+    --color-secondary: 217 33% 18%;
+    --color-secondary-foreground: 210 40% 96%;
+
+    --color-accent: 217 45% 22%;
+    --color-accent-foreground: 213 94% 82%;
+
+    --color-background: 222 47% 8%;
+    --color-foreground: 210 40% 96%;
+
+    --color-card: 222 47% 11%;
+    --color-card-foreground: 210 40% 96%;
+
+    --color-muted: 217 33% 16%;
+    --color-muted-foreground: 215 20% 65%;
+
+    --color-border: 217 33% 22%;
+    --color-input: 217 33% 26%;
+    --color-ring: 217 91% 60%;
+
+    --color-success: 142 69% 46%;
+    --color-success-foreground: 222 47% 11%;
+    --color-warning: 38 92% 56%;
+    --color-warning-foreground: 222 47% 11%;
+    --color-error: 0 84% 62%;
+    --color-error-foreground: 222 47% 11%;
+    --color-info: 201 90% 56%;
+    --color-info-foreground: 222 47% 11%;
+    --color-destructive: 0 84% 62%;
+    --color-destructive-foreground: 222 47% 11%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+}
