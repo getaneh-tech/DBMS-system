@@ -101,6 +101,11 @@ def _mark_payment_succeeded(payment: Payment, *, actor=None, source: str = "webh
             is_customer=False,
         )
 
+    from apps.platform.services import record_commission_for_seller_order
+
+    for seller_order in order.seller_orders.select_related("business", "tenant", "order").all():
+        record_commission_for_seller_order(seller_order=seller_order, actor=actor)
+
     log_event(
         action="payment.succeeded",
         resource_type="payment",

@@ -4,10 +4,14 @@ import { CustomerLayout } from '@/layouts/customer/CustomerLayout';
 import { CartPage } from '@/pages/customer/CartPage';
 import { CheckoutPage } from '@/pages/customer/CheckoutPage';
 import { CustomerAccountPage } from '@/pages/customer/CustomerAccountPage';
+import { CustomerComplaintsPage } from '@/pages/customer/CustomerComplaintsPage';
 import { CustomerHomePage } from '@/pages/customer/CustomerHomePage';
+import { CustomerNotificationsPage } from '@/pages/customer/CustomerNotificationsPage';
 import { CustomerOrderDetailPage } from '@/pages/customer/CustomerOrderDetailPage';
 import { CustomerOrdersPage } from '@/pages/customer/CustomerOrdersPage';
+import { CustomerReturnsPage } from '@/pages/customer/CustomerReturnsPage';
 import { ProductDetailPage } from '@/pages/customer/ProductDetailPage';
+import { WishlistPage } from '@/pages/customer/WishlistPage';
 import { ForgotPasswordPage } from '@/pages/auth/ForgotPasswordPage';
 import { LoginPage } from '@/pages/auth/LoginPage';
 import { RegisterPage } from '@/pages/auth/RegisterPage';
@@ -78,7 +82,38 @@ const router = createBrowserRouter([
         ),
       },
       { path: 'contact', element: <CustomerHomePage sectionTitle="Contact Us" /> },
-      { path: 'wishlist', element: <CustomerHomePage sectionTitle="Wishlist" /> },
+      {
+        path: 'wishlist',
+        element: (
+          <ProtectedRoute>
+            <WishlistPage />
+          </ProtectedRoute>
+        ),
+      },
+      {
+        path: 'returns',
+        element: (
+          <ProtectedRoute>
+            <CustomerReturnsPage />
+          </ProtectedRoute>
+        ),
+      },
+      {
+        path: 'complaints',
+        element: (
+          <ProtectedRoute>
+            <CustomerComplaintsPage />
+          </ProtectedRoute>
+        ),
+      },
+      {
+        path: 'notifications',
+        element: (
+          <ProtectedRoute>
+            <CustomerNotificationsPage />
+          </ProtectedRoute>
+        ),
+      },
     ],
   },
 

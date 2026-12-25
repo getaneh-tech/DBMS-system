@@ -408,6 +408,14 @@ def transition_seller_order_status(
         locked.cancellation_reason = (reason or "")[:255]
         locked.cancelled_at = timezone.now()
 
+        from apps.platform.services import reverse_commission_for_seller_order
+
+        reverse_commission_for_seller_order(
+            seller_order=locked,
+            reason=locked.cancellation_reason or f"Order {new_status}",
+            actor=actor,
+        )
+
     locked.status = new_status
     locked.save(update_fields=["status", "cancellation_reason", "cancelled_at", "updated_at"])
 

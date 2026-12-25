@@ -4,6 +4,7 @@ import { BusinessLayout } from '@/layouts/business/BusinessLayout';
 import { AcceptInvitationPage } from '@/pages/business/AcceptInvitationPage';
 import { BranchesPage } from '@/pages/business/BranchesPage';
 import { BusinessHomePage } from '@/pages/business/BusinessHomePage';
+import { BusinessBillingPage } from '@/pages/business/BusinessBillingPage';
 import { BusinessExpensesPage } from '@/pages/business/BusinessExpensesPage';
 import { BusinessInventoryPage } from '@/pages/business/BusinessInventoryPage';
 import { BusinessOrdersPage } from '@/pages/business/BusinessOrdersPage';
@@ -68,7 +69,7 @@ const router = createBrowserRouter([
       { path: 'suppliers', element: <BusinessSuppliersPage /> },
       { path: 'expenses', element: <BusinessExpensesPage /> },
       { path: 'customers', element: <BusinessHomePage sectionTitle="Customers" /> },
-      { path: 'billing', element: <BusinessHomePage sectionTitle="Billing & Subscription" /> },
+      { path: 'billing', element: <BusinessBillingPage /> },
       { path: 'integrations', element: <BusinessHomePage sectionTitle="Integrations" /> },
       { path: 'system', element: <BusinessHomePage sectionTitle="System Settings" /> },
       { path: 'support', element: <BusinessHomePage sectionTitle="Help & Support" /> },

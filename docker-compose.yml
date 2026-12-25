@@ -201,6 +201,7 @@ services:
     profiles: ["proxy"]
     ports:
       - "8080:8080"
+      
       - "8070:8070"
       - "8060:8060"
     volumes:

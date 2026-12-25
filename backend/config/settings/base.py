@@ -59,6 +59,9 @@ LOCAL_APPS = [
     "apps.expenses",
     "apps.pos",
     "apps.reports",
+    "apps.platform",
+    "apps.engagement",
+    "apps.returns",
 ]
 
 INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS
@@ -314,6 +317,14 @@ SPECTACULAR_SETTINGS = {
         "POSSessionStatusEnum": "apps.pos.models.POSSessionStatus",
         "POSTenderMethodEnum": "apps.pos.models.POSTenderMethod",
         "POSSaleStatusEnum": "apps.pos.models.POSSaleStatus",
+        "DisputeStatusEnum": "apps.platform.models.DisputeStatus",
+        "ComplaintStatusEnum": "apps.engagement.models.ComplaintStatus",
+        "ComplaintCategoryEnum": "apps.engagement.models.ComplaintCategory",
+        "ReturnStatusEnum": "apps.returns.models.ReturnStatus",
+        "ReturnReasonEnum": "apps.returns.models.ReturnReason",
+        "RefundStatusEnum": "apps.returns.models.RefundStatus",
+        "CommissionStatusEnum": "apps.platform.models.CommissionStatus",
+        "SubscriptionStatusEnum": "apps.platform.models.SubscriptionStatus",
     },
     "TAGS": [
         {"name": "Authentication", "description": "Cookie JWT auth, Google OIDC, CSRF, recovery, verification."},
@@ -334,6 +345,9 @@ SPECTACULAR_SETTINGS = {
         {"name": "Expenses", "description": "Tenant expense categories and operational expense tracking."},
         {"name": "POS", "description": "Point of Sale cash sessions, sales, receipts, and inventory sync."},
         {"name": "Reports", "description": "Tenant financial summaries, profit & loss, and operational analytics."},
+        {"name": "Platform", "description": "Platform administration settings, analytics, and dispute resolution."},
+        {"name": "Engagement", "description": "Customer favorites, verified product reviews, and complaints."},
+        {"name": "Returns", "description": "Customer return requests, seller review, inventory restoration, and refunds."},
         {"name": "Permissions", "description": "Permission-Based Access Control (PBAC) management."},
         {"name": "Audit", "description": "Immutable security and governance audit logs."},
     ],

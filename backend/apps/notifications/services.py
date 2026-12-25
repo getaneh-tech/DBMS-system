@@ -21,12 +21,16 @@ def dispatch_notification_task(
     tenant_id: str | None = None,
     reference_type: str = "",
     reference_id: str = "",
+    dedupe_key: str = "",
     send_email: bool = True,
 ) -> None:
-    """Create an in-app notification and optionally send an email safely."""
+    """Create an in-app notification idempotently and optionally send an email safely."""
     try:
         user = User.objects.filter(id=user_id, is_active=True).first()
         if user is None:
+            return
+        clean_key = (dedupe_key or "").strip()[:120]
+        if clean_key and Notification.objects.filter(user=user, dedupe_key=clean_key).exists():
             return
         Notification.objects.create(
             user=user,
@@ -36,6 +40,7 @@ def dispatch_notification_task(
             body=body,
             reference_type=reference_type,
             reference_id=reference_id,
+            dedupe_key=clean_key,
         )
         if send_email and user.email:
             send_mail(
@@ -58,6 +63,7 @@ def schedule_notification(
     tenant_id=None,
     reference_type: str = "",
     reference_id: str = "",
+    dedupe_key: str = "",
     send_email: bool = True,
 ) -> None:
     """Schedule notification asynchronously when Celery broker is available, or inline safely."""
@@ -69,6 +75,7 @@ def schedule_notification(
         "tenant_id": str(tenant_id) if tenant_id else None,
         "reference_type": reference_type,
         "reference_id": str(reference_id),
+        "dedupe_key": dedupe_key,
         "send_email": send_email,
     }
     try:

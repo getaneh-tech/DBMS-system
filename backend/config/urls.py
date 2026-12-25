@@ -56,6 +56,9 @@ urlpatterns = [
     path("api/v1/expenses/", include("apps.expenses.urls")),
     path("api/v1/pos/", include("apps.pos.urls")),
     path("api/v1/reports/", include("apps.reports.urls")),
+    path("api/v1/platform/", include("apps.platform.urls")),
+    path("api/v1/engagement/", include("apps.engagement.urls")),
+    path("api/v1/returns/", include("apps.returns.urls")),
     path("api/v1/permissions/", include("apps.permissions.urls")),
     path("api/v1/audit/", include("apps.audit.urls")),
     # OpenAPI schema & docs

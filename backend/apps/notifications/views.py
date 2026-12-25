@@ -33,3 +33,12 @@ class MarkNotificationReadView(APIView):
             NotificationSerializer(notif).data,
             "Notification marked as read.",
         )
+
+
+class MarkAllNotificationsReadView(APIView):
+    permission_classes = [IsActiveAuthenticated]
+
+    @extend_schema(tags=["Notifications"], request=None, responses={200: dict})
+    def post(self, request):
+        updated = Notification.objects.filter(user=request.user, is_read=False).update(is_read=True)
+        return success_response({"marked_read": updated}, "All notifications marked as read.")

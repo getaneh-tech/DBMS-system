@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import {
+  LuBell,
   LuHeart,
   LuLogOut,
   LuMenu,
@@ -24,6 +25,8 @@ const NAV_LINKS = [
   { label: 'New Arrivals', to: '/new-arrivals' },
   { label: 'Best Sellers', to: '/best-sellers' },
   { label: 'Track Order', to: '/track-order' },
+  { label: 'Returns', to: '/returns' },
+  { label: 'Complaints', to: '/complaints' },
   { label: 'Contact Us', to: '/contact' },
 ];
 
@@ -115,6 +118,14 @@ export function CustomerLayout() {
                 <span>Account</span>
               </Link>
             )}
+
+            <Link
+              to="/notifications"
+              className="hidden flex-col items-center text-[11px] font-medium text-foreground hover:text-primary sm:inline-flex"
+            >
+              <LuBell className="h-5 w-5" aria-hidden="true" />
+              <span>Alerts</span>
+            </Link>
 
             <Link
               to="/wishlist"

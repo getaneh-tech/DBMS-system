@@ -41,15 +41,17 @@ const MANAGEMENT_ITEMS: NavItem[] = [
   { label: 'Product Categories', to: '/product-categories', icon: LuTags, permission: 'product_categories.manage' },
   { label: 'Products', to: '/products', icon: LuPackage, permission: 'products.moderate' },
   { label: 'Orders', to: '/orders', icon: LuCalendarClock, permission: 'platform.orders.view' },
-  { label: 'Disputes', to: '/disputes', icon: LuGavel, permission: 'platform.dashboard.view', hasDropdown: true },
+  { label: 'Disputes', to: '/disputes', icon: LuGavel, permission: 'platform.disputes.view', hasDropdown: true },
   { label: 'Payments', to: '/payments', icon: LuCreditCard, permission: 'payments.view', hasDropdown: true },
+  { label: 'Commissions', to: '/commissions', icon: LuCreditCard, permission: 'platform.commissions.view' },
+  { label: 'Subscriptions', to: '/subscriptions', icon: LuBuilding2, permission: 'platform.subscriptions.view' },
 ];
 
 const SYSTEM_ITEMS: NavItem[] = [
   { label: 'Roles & Permissions', to: '/permissions', icon: LuShieldCheck, permission: 'roles.manage' },
   { label: 'System Rules', to: '/rules', icon: LuSlidersHorizontal, permission: 'platform.dashboard.view' },
   { label: 'Audit Logs', to: '/audit', icon: LuFileText, permission: 'audit.view' },
-  { label: 'Reports / Exports', to: '/reports', icon: LuFileChartColumn, permission: 'platform.dashboard.view' },
+  { label: 'Reports / Exports', to: '/reports', icon: LuFileChartColumn, permission: 'platform.analytics.view' },
 ];
 
 function getInitials(name: string | undefined, email: string | undefined): string {
